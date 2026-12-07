@@ -1,0 +1,141 @@
+.guestbook .is-yellow { --tag: #ffd45c; }
+.guestbook .is-red { --tag: #ffa497; }
+.guestbook .is-blue { --tag: #a3cbff; }
+.guestbook .is-green { --tag: #93dfbc; }
+
+.guestbook-form {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto auto;
+  gap: 1rem 1.25rem;
+  align-items: end;
+  margin: 2rem 0 0.75rem;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  width: 190px;
+}
+
+/* A floated legend joins the flex row like any other child */
+.swatches legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-weight: 600;
+}
+
+.swatch {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 5px solid var(--wall);
+  border-radius: 50%;
+  background: var(--tag);
+  background-clip: padding-box;
+  cursor: pointer;
+}
+
+.swatch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.swatch:has(:checked) {
+  box-shadow: inset 0 0 0 4px var(--ink);
+}
+
+.swatch:has(:focus-visible) {
+  outline: 3px solid var(--blue);
+}
+
+/* Tags on the rail */
+.tag-rail {
+  margin-top: 1.5rem;
+  border-top: 10px solid var(--ink-soft);
+}
+
+.tag-rail ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0 1.5rem;
+}
+
+.tag {
+  position: relative;
+  align-self: start;
+  margin-top: 46px;
+  padding: 3.25rem 1.25rem 1rem;
+  border-radius: 12px;
+  background:
+    radial-gradient(
+      circle at 50% 24px,
+      var(--wall) 0 8px,
+      rgb(16 32 46 / 0.35) 8.5px 13px,
+      transparent 13.5px
+    ),
+    var(--tag);
+  color: #10202e;
+  transform-origin: 50% -46px;
+  animation: hang 0.9s ease-out;
+}
+
+/* String */
+.tag::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 20px);
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 66px;
+  background: var(--ink-soft);
+}
+
+.tag:hover {
+  animation: sway 1.2s ease-in-out;
+}
+
+.tag-note {
+  font: 400 1.1875rem/1.4 var(--hand);
+  overflow-wrap: anywhere;
+}
+
+.tag-from {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.tag.is-blank {
+  --tag: var(--paper);
+  max-width: 260px;
+  color: var(--ink);
+}
+
+@keyframes hang {
+  from { rotate: -9deg; }
+  50% { rotate: 4deg; }
+  to { rotate: 0deg; }
+}
+
+@keyframes sway {
+  25% { rotate: 3deg; }
+  60% { rotate: -2deg; }
+}
+
+@media (max-width: 900px) {
+  .guestbook-form {
+    grid-template-columns: 1fr auto;
+  }
+
+  .guestbook-form .field {
+    grid-column: 1 / -1;
+  }
+}

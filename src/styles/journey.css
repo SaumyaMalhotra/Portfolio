@@ -1,0 +1,118 @@
+.journey {
+  --indent: 96px;
+}
+
+.journey .is-work {
+  --line: var(--blue);
+  --rail-x: 8px;
+}
+
+.journey .is-study {
+  --line: var(--green);
+  --rail-x: 40px;
+}
+
+.journey-key {
+  display: flex;
+  gap: 1.5rem;
+  font-weight: 600;
+}
+
+.journey-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.journey-key li::before {
+  content: '';
+  width: 28px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.journey-map {
+  position: relative;
+  margin-top: 3rem;
+  padding-left: var(--indent);
+}
+
+.rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--rail-x);
+  width: 10px;
+  border-radius: 5px;
+  background: var(--line);
+  transform-origin: top;
+}
+
+/* Track is laid as the section scrolls in */
+@supports (animation-timeline: view()) {
+  .rail {
+    animation: lay-track linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+
+  @keyframes lay-track {
+    from { transform: scaleY(0.05); }
+    to { transform: none; }
+  }
+}
+
+.journey-stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.25rem 2rem;
+  padding: 1.75rem 0;
+}
+
+.journey-stop + .journey-stop {
+  border-top: 1px solid var(--rule);
+}
+
+.journey-stop::before {
+  content: '';
+  position: absolute;
+  top: 1.75rem;
+  left: calc(var(--rail-x) - var(--indent) - 8px);
+  width: 26px;
+  height: 26px;
+  border: 6px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.journey-stop div {
+  max-width: 60ch;
+}
+
+.journey-when {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.journey-place {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .journey {
+    --indent: 76px;
+  }
+
+  .journey-stop {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail {
+    animation: none;
+  }
+}

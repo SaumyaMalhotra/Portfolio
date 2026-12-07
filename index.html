@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Saumya Malhotra, AI Engineer</title>
+    <meta name="description" content="Saumya Malhotra is an AI Engineer in Delhi building LLM agents, RAG systems and predictive models." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Saumya Malhotra, AI Engineer" />
+    <meta property="og:description" content="LLM agents, RAG systems and predictive models. Projects, experience and skills." />
+    <script>
+      // Set the theme before first paint so the page never flashes.
+      (function () {
+        var saved = null
+        try { saved = localStorage.getItem('theme') } catch (e) {}
+        var dark = matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = saved || (dark ? 'night' : 'day')
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

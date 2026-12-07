@@ -1,0 +1,90 @@
+.poster {
+  position: relative;
+  aspect-ratio: 300 / 380;
+  overflow: hidden;
+  border: 8px solid #f6f2e4;
+  background: var(--sky);
+}
+
+.poster svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.poster p {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.6rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.poster-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 8px solid #f6f2e4;
+}
+
+.c-sun { fill: var(--sun); }
+.c-far { fill: var(--far); }
+.c-mid { fill: var(--mid); }
+.c-near { fill: var(--near); }
+.c-light { fill: var(--light); }
+.c-line { fill: none; stroke: var(--light); stroke-width: 3; stroke-linecap: round; }
+.c-cactus { fill: none; stroke: var(--near); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+
+.c-stem { fill: none; stroke: var(--mid); stroke-width: 7; stroke-linecap: round; }
+.c-petal-two { fill: #b08fe0; }
+.c-petal-three { fill: #f79a68; }
+
+.poster.is-garden {
+  --sky: #f9c9d4;
+  --sun: #fdeef0;
+  --far: #e2557f;
+  --mid: #3f8f6b;
+  --near: #4a1f45;
+  --light: #ffe08a;
+}
+
+.poster.is-city {
+  --sky: #28437f;
+  --sun: #ffc629;
+  --far: #3f68b5;
+  --mid: #1b2d5c;
+  --near: #101c3d;
+  --light: #ffd873;
+}
+
+.poster.is-coast {
+  --sky: #ffb59b;
+  --sun: #e23d33;
+  --far: #b04a63;
+  --mid: #1b7f93;
+  --near: #0f3c4c;
+  --light: #fff1dc;
+}
+
+.poster.is-hills {
+  --sky: #a9dcd2;
+  --sun: #fff3c4;
+  --far: #3c8f86;
+  --mid: #1f6a58;
+  --near: #123f38;
+  --light: #f3fbf7;
+}
+
+.poster.is-desert {
+  --sky: #ffd25e;
+  --sun: #f4713b;
+  --far: #c2452d;
+  --mid: #943024;
+  --near: #551b21;
+  --light: #fff;
+}

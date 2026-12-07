@@ -1,0 +1,55 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+.about-text {
+  max-width: 62ch;
+}
+
+.about-text p + p {
+  margin-top: 1.25rem;
+}
+
+.about-text .about-lead {
+  font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+/* An enamel station sign */
+.about-sign {
+  padding: 0.5rem 1.5rem;
+  border-radius: 14px;
+  background: #1658bd;
+  color: #fff;
+}
+
+.about-sign div {
+  padding: 1rem 0 0.85rem;
+}
+
+.about-sign div + div {
+  border-top: 2px solid rgb(255 255 255 / 0.3);
+}
+
+.about-sign dt {
+  font-size: 0.9375rem;
+  color: #d6e5ff;
+}
+
+.about-sign dd {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+@media (max-width: 800px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}

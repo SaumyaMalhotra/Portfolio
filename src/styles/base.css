@@ -1,0 +1,257 @@
+:root {
+  --yellow: #ffc629;
+  --red: #e23d33;
+  --blue: #1f6fe5;
+  --green: #0e9a64;
+  --night-ink: #10202e;
+  --board: #14181b;
+  --board-cell: #23292d;
+  --board-text: #f6f2e4;
+
+  --wall: #e6ecee;
+  --paper: #ffffff;
+  --ink: #10202e;
+  --ink-soft: #465764;
+  --rule: #bccad1;
+  --hero: #ffc629;
+  --hero-ink: #10202e;
+  --button: #10202e;
+  --button-ink: #ffffff;
+
+  --sans: 'Overpass Variable', 'Segoe UI', sans-serif;
+  --flap: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --hand: 'Kalam', cursive;
+
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --nav-height: 72px;
+  --radius: 10px;
+  color-scheme: light;
+}
+
+:root[data-theme='night'] {
+  --wall: #0d1a26;
+  --paper: #162939;
+  --ink: #eaf1f4;
+  --ink-soft: #a3b5c1;
+  --rule: #31485a;
+  --hero: #12304d;
+  --hero-ink: #eaf1f4;
+  --button: #ffc629;
+  --button-ink: #10202e;
+  --blue: #4a90f5;
+  --green: #22b67c;
+  --red: #f0564c;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--sans);
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--night-ink);
+}
+
+h2 {
+  font-size: clamp(2.25rem, 5.5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* Layout */
+.section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(4rem, 10vw, 7.5rem) var(--gutter);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.section-note {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+}
+
+/* Buttons. Overpass sits high in its box, so labels get a little top padding. */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.2rem 1.375rem 0;
+  border: 2px solid var(--button);
+  border-radius: var(--radius);
+  background: var(--button);
+  color: var(--button-ink);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button.is-quiet {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.2rem 1rem 0;
+  border: 2px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--ink);
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--night-ink);
+}
+
+/* Tactile paving: the raised yellow dots along a platform edge */
+.paving {
+  height: 48px;
+  background:
+    radial-gradient(circle at 11px 10px, #ffe08a 0 3px, transparent 3.5px) 0 0 / 24px 24px,
+    radial-gradient(circle at 12px 12px, #d79c00 0 6px, transparent 6.5px) 0 0 / 24px 24px,
+    var(--yellow);
+}
+
+/* Accessibility helpers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 30;
+  padding: 0.75rem 1rem;
+  background: var(--night-ink);
+  color: #fff;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,184 @@
+.contact {
+  background: var(--hero);
+  color: var(--hero-ink);
+}
+
+/* The ticket stays paper-coloured in both themes */
+.ticket {
+  --ink: #10202e;
+  --blue: #1f6fe5;
+  --field: #fff;
+  --field-rule: #748793;
+  --button: #10202e;
+  --button-ink: #fff;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  margin-top: 2.5rem;
+  color: #10202e;
+  color-scheme: light;
+}
+
+.ticket-main,
+.ticket-stub {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: 16px;
+  background: #fffdf5;
+}
+
+.ticket-main {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.ticket-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.ticket-stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  transform-origin: bottom left;
+  transition: transform 0.5s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+/* Perforation */
+.ticket-stub::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: -2px;
+  border-left: 4px dotted #748793;
+}
+
+/* Once sent, the stub tears off */
+.ticket.is-sent .ticket-stub {
+  transform: translateX(14px) rotate(3deg);
+}
+
+.ticket-route {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-left: 2.25rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.ticket-route::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 8px;
+  width: 6px;
+  background: #e23d33;
+}
+
+.ticket-route span {
+  position: relative;
+}
+
+.ticket-route span::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: -2.25rem;
+  width: 22px;
+  height: 22px;
+  border: 5px solid #10202e;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.ticket-send .button {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.reasons legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-weight: 600;
+}
+
+.reasons .chip {
+  position: relative;
+  background: #fff;
+  border-color: #748793;
+}
+
+.reasons input {
+  position: absolute;
+  opacity: 0;
+}
+
+.reasons .chip:has(:checked) {
+  background: #ffc629;
+  border-color: #10202e;
+}
+
+.reasons .chip:has(:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.contact-direct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.contact-email {
+  margin-right: auto;
+  font-size: clamp(1.25rem, 3vw, 1.875rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 820px) {
+  .ticket {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ticket-stub::before {
+    top: -2px;
+    bottom: auto;
+    left: 16px;
+    right: 16px;
+    border-left: 0;
+    border-top: 4px dotted #748793;
+  }
+
+  .ticket.is-sent .ticket-stub {
+    transform: translateY(12px) rotate(1.5deg);
+  }
+}
+
+@media (max-width: 560px) {
+  .ticket-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-email {
+    width: 100%;
+  }
+}

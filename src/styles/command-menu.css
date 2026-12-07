@@ -1,0 +1,54 @@
+.command {
+  width: min(520px, calc(100vw - 2rem));
+  margin: 14vh auto auto;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.command::backdrop {
+  background: rgb(8 16 24 / 0.6);
+}
+
+.command-box {
+  padding: 0.75rem;
+}
+
+.command input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.2rem 0.9rem 0;
+  border: 2px solid var(--ink-soft);
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: 1.125rem;
+}
+
+.command input:focus-visible {
+  outline-offset: -2px;
+}
+
+.command ul {
+  max-height: 50vh;
+  margin-top: 0.5rem;
+  overflow-y: auto;
+}
+
+.command li {
+  padding: 0.7rem 0.9rem 0.55rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.command li[aria-selected='true'] {
+  background: var(--yellow);
+  color: var(--night-ink);
+}
+
+.command p {
+  padding: 1rem 0.9rem;
+  color: var(--ink-soft);
+}

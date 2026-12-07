@@ -1,0 +1,149 @@
+.skills .is-red { --line: var(--red); }
+.skills .is-blue { --line: var(--blue); }
+.skills .is-green { --line: var(--green); }
+.skills .is-yellow { --line: #eeb000; }
+
+.skills-routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.skills-message {
+  min-height: 1.6em;
+  margin: 1rem 0 1.25rem;
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+}
+
+/* Map */
+.skills-map {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  background: var(--paper);
+  font-family: var(--sans);
+}
+
+.track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.track-train { fill: #fff; stroke: #10202e; stroke-width: 2; }
+.track-name { fill: var(--ink-soft); font-size: 17px; font-weight: 600; }
+.hub { fill: var(--paper); stroke: var(--ink); stroke-width: 6; }
+.hub-label { fill: var(--ink); font-size: 20px; font-weight: 800; text-anchor: middle; }
+
+.skills-map .stop {
+  cursor: pointer;
+}
+
+.stop-hit {
+  fill: transparent;
+}
+
+.stop-dot {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 5;
+  transition: r 0.2s, fill 0.2s;
+}
+
+.stop-label {
+  fill: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.stop:hover .stop-dot { r: 13px; }
+.stop.is-lit .stop-dot { r: 14px; fill: var(--yellow); }
+.stop.is-lit .stop-label { font-weight: 800; }
+.stop.is-dim .stop-dot { r: 7px; stroke: var(--ink-soft); }
+.stop.is-dim .stop-label { fill: var(--ink-soft); font-weight: 400; }
+
+.skills-map .stop:focus-visible {
+  outline: none;
+}
+
+.stop:focus-visible .stop-hit {
+  stroke: var(--blue);
+  stroke-width: 3;
+}
+
+/* Phone version */
+.skills-list {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .skills-map {
+    display: none;
+  }
+
+  .skills-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1rem;
+    padding: 1.5rem 1.25rem;
+    border-radius: 16px;
+    background: var(--paper);
+  }
+
+  .skills-column h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.125rem;
+  }
+
+  .skills-column li {
+    position: relative;
+  }
+
+  .skills-column li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 6px;
+    width: 8px;
+    background: var(--line);
+  }
+
+  .skills-list .stop {
+    position: relative;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.2rem 0 0 2rem;
+    border: 0;
+    background: none;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .skills-list .stop::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - 10px);
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border: 4px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper);
+  }
+
+  .skills-list .stop.is-lit::before {
+    background: var(--yellow);
+  }
+
+  .skills-list .stop.is-dim {
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+}

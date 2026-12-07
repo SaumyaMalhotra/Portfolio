@@ -1,0 +1,37 @@
+.train {
+  display: block;
+  width: 1010px;
+  height: 120px;
+}
+
+.train-body {
+  fill: #eef2f3;
+  stroke: #10202e;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.train-stripe { fill: #e23d33; }
+.train-window { fill: #1d3b52; }
+.train-door { fill: #cfd9dd; stroke: #10202e; stroke-width: 2; }
+.train-wheel { fill: #10202e; stroke: #7b8b96; stroke-width: 4; }
+.train-link { stroke: #10202e; stroke-width: 8; }
+.train-lamp { fill: #ffc629; }
+
+[data-theme='night'] .train-body { fill: #b9c7cf; }
+[data-theme='night'] .train-window { fill: #ffd873; }
+
+/* The train you can call from the footer or the quick menu */
+.express {
+  position: fixed;
+  z-index: 25;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  animation: express 3.2s cubic-bezier(0.4, 0.1, 0.6, 0.9) both;
+}
+
+@keyframes express {
+  from { transform: translateX(-1010px); }
+  to { transform: translateX(100vw); }
+}

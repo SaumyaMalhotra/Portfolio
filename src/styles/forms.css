@@ -1,0 +1,34 @@
+/* Shared by the guestbook and contact forms */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.field small {
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.85rem 0.5rem;
+  border: 2px solid var(--field-rule, var(--ink-soft));
+  border-radius: var(--radius);
+  background: var(--field, var(--paper));
+  font-weight: 400;
+}
+
+.field textarea {
+  display: block;
+  resize: vertical;
+}
+
+.form-status {
+  min-height: 1.6em;
+  font-weight: 600;
+}

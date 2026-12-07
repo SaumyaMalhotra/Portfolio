@@ -1,0 +1,32 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function text(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max;
+    }
+
+    // Guestbook: anyone can read and add. Nobody can edit or delete from the
+    // site, so moderate notes in the Firebase console.
+    match /guestbook/{note} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['name', 'note', 'colour', 'createdAt'])
+        && text(request.resource.data.name, 40)
+        && text(request.resource.data.note, 200)
+        && request.resource.data.colour in ['yellow', 'red', 'blue', 'green']
+        && request.resource.data.createdAt == request.time;
+    }
+
+    // Contact messages: write-only from the site. Read them in the console.
+    match /messages/{message} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'reason', 'message', 'createdAt'])
+        && text(request.resource.data.name, 80)
+        && text(request.resource.data.email, 120)
+        && request.resource.data.email.matches('.+@.+[.].+')
+        && text(request.resource.data.reason, 40)
+        && text(request.resource.data.message, 2000)
+        && request.resource.data.createdAt == request.time;
+    }
+  }
+}
