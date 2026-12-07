@@ -73,6 +73,7 @@ export const projects = [
   },
   {
     id: 'knowledge-assistant', title: 'AI Knowledge Assistant', year: '2026', status: 'Complete', poster: 'city',
+    image: { src: '/projects/ai-knowledge-assistant.png', width: 500, height: 638, alt: 'AI Knowledge Assistant chat with a sidebar of uploaded documents' },
     summary: 'A chatbot that answers questions from your PDF and Word documents and cites the page, running entirely on your own machine.',
     detail: 'Llama 3.1 runs through Ollama, so it needs no external API keys. I added telemetry logging, prompt injection guardrails, and an automated LLM-as-a-judge harness that scores faithfulness and answer relevance. A pytest suite covers the full pipeline.',
     stack: ['Python', 'FastAPI', 'Streamlit', 'Ollama', 'ChromaDB', 'RAG', 'LLM as a judge', 'Guardrails'],
